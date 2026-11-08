@@ -1,8 +1,9 @@
 #include <iostream>
 #include <iomanip>
 #include <unordered_map>
+#include <limits>
 
-void task1() {
+void silnia1() {
     std::cout << "Podaj liczbę ";
     int num;
 
@@ -23,7 +24,7 @@ void task1() {
     std::cout << result << "\n";
 }   
 
-int silnia(int n) {
+int silnia2(int n) {
     if (n < 0) {
         std::cout << "Liczba musi być większa od 0";
         return -1;
@@ -32,7 +33,7 @@ int silnia(int n) {
         return 1;
     }
 
-    return n * silnia(n - 1);
+    return n * silnia2(n - 1);
 }
 
 void tablica() {
@@ -65,6 +66,7 @@ void tablica() {
 
 void bankomat(int num) {
     if (num <= 0 || num % 10 != 0) {
+        std::cout << "Liczba musi być podzielna przez 10";
         return;
     } 
 
@@ -91,9 +93,92 @@ void bankomat(int num) {
 
 }
 
+void automat() {
+    int suma = 0; 
+
+    while (true) {
+        int wybor;
+        int cena = 0;
+        std::string nazwa;
+
+        std::cout << "\n1 - kawa (1.50 zl)\n";
+        std::cout << "2 - herbata (1.00 zl)\n";
+        std::cout << "3 - czekolada (2.00 zl)\n";
+        std::cout << "0 - zakoncz zamowienie\n";
+        std::cout << "Wybierz napoj: ";
+
+        if (!(std::cin >> wybor)) {
+            std::cout << "Blad: podaj numer!\n";
+
+            if (std::cin.eof()) {
+                break;
+            }
+
+            std::cin.clear();
+            std::cin.ignore(
+                std::numeric_limits<std::streamsize>::max(), '\n'
+            );
+            continue;
+        }
+
+        if (wybor == 0) {
+            break;
+        }
+
+        switch (wybor) {
+            case 1:
+                nazwa = "Kawa";
+                cena = 150;
+                break;
+
+            case 2:
+                nazwa = "Herbata";
+                cena = 100;
+                break;
+
+            case 3:
+                nazwa = "Czekolada";
+                cena = 200;
+                break;
+
+            default:
+                std::cout << "Nieprawidlowy numer napoju!\n";
+                continue;
+        }
+
+        std::string cukier;
+
+        while (true) {
+            std::cout << "Czy dodac cukier? (T/N): ";
+
+            if (!(std::cin >> cukier)) {
+                return;
+            }
+
+            if (cukier == "T" || cukier == "t") {
+                cena += 50;
+                break;
+            } else if (cukier == "N" || cukier == "n") {
+                break;
+            } else {
+                std::cout << "Nieprawidlowa odpowiedz! Wpisz T lub N.\n";
+            }
+        }
+
+        suma += cena;
+
+        std::cout << std::fixed << std::setprecision(2);
+        std::cout << nazwa << ": " << cena / 100.0 << " zl\n";
+    }
+
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Razem do zaplaty: " << suma / 100.0 << " zl\n";
+}
+
 int main() {
+    automat();
     bankomat(720);
-    task1();
-    std::cout << silnia(10) << "\n";
+    silnia1();
+    std::cout << silnia2(10) << "\n";
     tablica();
 }
