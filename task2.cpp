@@ -26,7 +26,7 @@ void silnia1() {
 
 int silnia2(int n) {
     if (n < 0) {
-        std::cout << "Liczba musi być większa od 0";
+        std::cout << "Liczba musi być większa od 0 \n";
         return -1;
     }
     if (n < 2) {
@@ -64,9 +64,17 @@ void tablica() {
 
 }
 
-void bankomat(int num) {
+void bankomat() {
+    std::cout << "Podaj liczbę ";
+    int num;
+
+    if (!(std::cin >> num)) {
+        std::cout << "Blad: podaj liczbe calkowita!\n";
+        return;
+    }
+
     if (num <= 0 || num % 10 != 0) {
-        std::cout << "Liczba musi być podzielna przez 10";
+        std::cout << "Liczba musi być podzielna przez 10 \n";
         return;
     } 
 
@@ -177,7 +185,7 @@ void automat() {
 
 int main() {
     automat();
-    bankomat(720);
+    bankomat();
     silnia1();
     std::cout << silnia2(10) << "\n";
     tablica();
