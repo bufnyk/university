@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 
 void task1() {
     std::cout << "Podaj liczbę ";
@@ -33,7 +34,36 @@ int silnia(int n) {
     return n * silnia(n - 1);
 }
 
+void tablica() {
+    int table[10][10];
+    int num = 2;
+    int result = 0;
+
+    for (int row = 0; row < 10; row++) {
+        for (int col = 0; col < 10; col ++) {
+            table[row][col] = num;
+            if (col == row) {
+                result += num;
+            }
+
+            num += 2;
+        }
+    }
+
+    for (int row = 0; row < 10; row++) {
+        for (int col = 0; col < 10; col++) {
+            std::cout << std::setw(5) << table[row][col];
+        }
+
+        std::cout << "\n"; 
+    }
+
+    std::cout << "Suma przekatnej: " << result << "\n";
+
+}
+
 int main() {
     task1();
     std::cout << silnia(10) << "\n";
+    tablica();
 }
