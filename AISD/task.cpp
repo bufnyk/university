@@ -16,11 +16,10 @@ void wyswietlProdukty(const Produkt produkty[], int liczbaProduktow) {
     }
 
     for (int i = 0; i < liczbaProduktow; ++i) {
-        const Produkt& produkt = produkty[i];
-        std::cout << i + 1 << ". " << produkt.nazwa
-                  << " | ilość: " << produkt.ilosc
-                  << " | cena: " << produkt.cena << " zł"
-                  << " | wartość: " << produkt.ilosc * produkt.cena << " zł\n";
+        std::cout << i + 1 << ". " << produkty[i].nazwa
+                  << " | ilość: " << produkty[i].ilosc
+                  << " | cena: " << produkty[i].cena << " zł"
+                  << " | wartość: " << produkty[i].ilosc * produkty[i].cena << " zł\n";
     }
 }
 
@@ -67,13 +66,10 @@ int main() {
             std::cout << "Cena jednostkowa (użyj kropki, np. 4.50): ";
             std::cin >> produkt.cena;
 
-            if (std::cin && produkt.ilosc >= 0 && produkt.cena >= 0) {
-                produkty[liczbaProduktow] = produkt;
-                ++liczbaProduktow;
-                std::cout << "Dodano produkt.\n";
-            } else {
-                std::cout << "Podaj poprawną ilość i cenę.\n";
-            }
+            produkty[liczbaProduktow] = produkt;
+            ++liczbaProduktow;
+            std::cout << "Dodano produkt.\n";
+            
         } else if (opcja == 3 || opcja == 4) {
             wyswietlProdukty(produkty, liczbaProduktow);
             if (liczbaProduktow == 0) {
@@ -130,7 +126,7 @@ int main() {
                 }
             }
 
-            std::cout << "Liczba różnych produktów: " << liczbaProduktow << '\n';
+            std::cout << "Liczba produktów: " << liczbaProduktow << '\n';
             std::cout << "Łączna wartość magazynu: " << lacznaWartosc << " zł\n";
             if (liczbaProduktow > 0) {
                 std::cout << "Produkt o największej wartości: "
